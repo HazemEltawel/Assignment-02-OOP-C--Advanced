@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 public class program
 {
-   public static void Main()
+    public static void Main()
     {
         #region Question 1
         //int n = 3;
@@ -50,44 +50,87 @@ public class program
 
         #region Question 3
 
-        Queue<int> myQueue = new Queue<int>();
-        myQueue.Enqueue(10);
-        myQueue.Enqueue(20);
-        myQueue.Enqueue(30);
-        myQueue.Enqueue(40);
+        //    Queue<int> myQueue = new Queue<int>();
+        //    myQueue.Enqueue(10);
+        //    myQueue.Enqueue(20);
+        //    myQueue.Enqueue(30);
+        //    myQueue.Enqueue(40);
 
-        Console.WriteLine("After: ");
-        PrintQueue(myQueue);
-        ReverseQueue(myQueue);
+        //    Console.WriteLine("After: ");
+        //    PrintQueue(myQueue);
+        //    ReverseQueue(myQueue);
 
-        Console.WriteLine("Before: ");
-        PrintQueue(myQueue);
+        //    Console.WriteLine("Before: ");
+        //    PrintQueue(myQueue);
+        //}
+
+        //public static void ReverseQueue(Queue<int> queue)
+        //{
+        //    Stack<int> stack = new Stack<int>();
+
+        //    while (queue.Count > 0)
+        //    {
+        //        stack.Push(queue.Dequeue());
+        //    }
+
+        //    while (stack.Count > 0)
+        //    {
+        //        queue.Enqueue(stack.Pop());
+        //    }
+        //}
+
+        //public static void PrintQueue(Queue<int> queue)
+        //{
+        //    foreach (int item in queue)
+        //    {
+        //        Console.Write(item + " ");
+        //    }
+        //    Console.WriteLine();
+
+        #endregion
+
+        #region Question 4
+
+        string input = "[(){}]";
+
+        if (IsBalanced(input))
+            Console.WriteLine("Balanced");
+        else
+            Console.WriteLine("Not Balanced");
+
+        Console.ReadLine(); 
     }
 
-   
-    public static void ReverseQueue(Queue<int> queue)
+    
+    static bool IsBalanced(string input)
     {
-        Stack<int> stack = new Stack<int>();
+        Stack<char> stack = new Stack<char>();
 
-        while (queue.Count > 0)
+        foreach (char c in input)
         {
-            stack.Push(queue.Dequeue());
+            if (c == '(' || c == '{' || c == '[')
+            {
+                stack.Push(c); 
+            }
+            else if (c == ')' || c == '}' || c == ']')
+            {
+                if (stack.Count == 0)
+                    return false; 
+
+                char open = stack.Pop();
+              
+                if ((c == ')' && open != '(') ||
+                    (c == '}' && open != '{') ||
+                    (c == ']' && open != '['))
+                {
+                    return false;
+                }
+            }
         }
 
-        while (stack.Count > 0)
-        {
-            queue.Enqueue(stack.Pop());
-        }
-    }
+        return stack.Count == 0; 
+    
 
-    public static void PrintQueue(Queue<int> queue)
-    {
-        foreach (int item in queue)
-        {
-            Console.Write(item + " ");
-        }
-        Console.WriteLine();
-    }
     #endregion
 
 
@@ -97,5 +140,5 @@ public class program
 
 
 
-
+}
 }
