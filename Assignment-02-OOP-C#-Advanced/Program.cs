@@ -258,44 +258,89 @@ public class program
         #endregion
 
         #region Question 9
-        int[] arr1 = { 1, 2, 3, 4, 4 };
-        int[] arr2 = { 10, 4, 4 };
+        //    int[] arr1 = { 1, 2, 3, 4, 4 };
+        //    int[] arr2 = { 10, 4, 4 };
 
-        List<int> intersection = FindIntersection(arr1, arr2);
+        //    List<int> intersection = FindIntersection(arr1, arr2);
 
-        Console.WriteLine("Intersection:");
-        Console.WriteLine("[" + string.Join(", ", intersection) + "]");
+        //    Console.WriteLine("Intersection:");
+        //    Console.WriteLine("[" + string.Join(", ", intersection) + "]");
+        //    Console.ReadLine();
+        //}
+
+        //static List<int> FindIntersection(int[] arr1, int[] arr2)
+        //{
+
+        //    Dictionary<int, int> freq = new Dictionary<int, int>();
+        //    List<int> result = new List<int>();
+
+
+        //    foreach (int num in arr1)
+        //    {
+        //        if (freq.ContainsKey(num))
+        //            freq[num]++;
+        //        else
+        //            freq[num] = 1;
+        //    }
+
+
+        //    foreach (int num in arr2)
+        //    {
+        //        if (freq.ContainsKey(num) && freq[num] > 0)
+        //        {
+        //            result.Add(num);
+        //            freq[num]--;
+        //        }
+        //    }
+
+        //    return result;
+        #endregion
+
+        #region Question 10
+        ArrayList arr = new ArrayList() { 1, 2, 3, 7, 5 };
+        int target = 12;
+
+        List<int> result = FindContiguousSublist(arr, target);
+
+        if (result.Count > 0)
+            Console.WriteLine("Sublist found: [" + string.Join(", ", result) + "]");
+        else
+            Console.WriteLine("No sublist found with the target sum.");
+
         Console.ReadLine();
     }
 
-    static List<int> FindIntersection(int[] arr1, int[] arr2)
+    static List<int> FindContiguousSublist(ArrayList arr, int target)
     {
-
-        Dictionary<int, int> freq = new Dictionary<int, int>();
+        int sum = 0;
+        int start = 0;
         List<int> result = new List<int>();
 
-
-        foreach (int num in arr1)
+        for (int end = 0; end < arr.Count; end++)
         {
-            if (freq.ContainsKey(num))
-                freq[num]++;
-            else
-                freq[num] = 1;
-        }
+            sum += (int)arr[end];
 
-
-        foreach (int num in arr2)
-        {
-            if (freq.ContainsKey(num) && freq[num] > 0)
+            while (sum > target && start < end)
             {
-                result.Add(num);
-                freq[num]--;
+                sum -= (int)arr[start];
+                start++;
+            }
+
+
+            if (sum == target)
+            {
+                result.Clear();
+                for (int i = start; i <= end; i++)
+                    result.Add((int)arr[i]);
+
+                return result;
             }
         }
 
         return result;
         #endregion
 
+       
 
 
 
