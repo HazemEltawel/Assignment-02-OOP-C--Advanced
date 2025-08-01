@@ -297,50 +297,86 @@ public class program
         #endregion
 
         #region Question 10
-        ArrayList arr = new ArrayList() { 1, 2, 3, 7, 5 };
-        int target = 12;
+        //    ArrayList arr = new ArrayList() { 1, 2, 3, 7, 5 };
+        //    int target = 12;
 
-        List<int> result = FindContiguousSublist(arr, target);
+        //    List<int> result = FindContiguousSublist(arr, target);
 
-        if (result.Count > 0)
-            Console.WriteLine("Sublist found: [" + string.Join(", ", result) + "]");
-        else
-            Console.WriteLine("No sublist found with the target sum.");
+        //    if (result.Count > 0)
+        //        Console.WriteLine("Sublist found: [" + string.Join(", ", result) + "]");
+        //    else
+        //        Console.WriteLine("No sublist found with the target sum.");
 
-        Console.ReadLine();
-    }
+        //    Console.ReadLine(); 
+        //}
 
-    static List<int> FindContiguousSublist(ArrayList arr, int target)
-    {
-        int sum = 0;
-        int start = 0;
-        List<int> result = new List<int>();
+        //static List<int> FindContiguousSublist(ArrayList arr, int target)
+        //{
+        //    int sum = 0;
+        //    int start = 0;
+        //    List<int> result = new List<int>();
 
-        for (int end = 0; end < arr.Count; end++)
-        {
-            sum += (int)arr[end];
+        //    for (int end = 0; end < arr.Count; end++)
+        //    {
+        //        sum += (int)arr[end];
 
-            while (sum > target && start < end)
-            {
-                sum -= (int)arr[start];
-                start++;
-            }
+        //        while (sum > target && start < end)
+        //        {
+        //            sum -= (int)arr[start];
+        //            start++;
+        //        }
 
 
-            if (sum == target)
-            {
-                result.Clear();
-                for (int i = start; i <= end; i++)
-                    result.Add((int)arr[i]);
+        //        if (sum == target)
+        //        {
+        //            result.Clear();
+        //            for (int i = start; i <= end; i++)
+        //                result.Add((int)arr[i]);
 
-                return result;
-            }
-        }
+        //            return result;
+        //        }
+        //    }
 
-        return result;
+        //    return result;
         #endregion
 
-       
+        #region Question 11
+        Queue<int> q = new Queue<int>(new int[] { 1, 2, 3, 4, 5 });
+        int K = 3;
+
+        Console.WriteLine("Original Queue: " + string.Join(", ", q));
+
+        Queue<int> reversedQueue = ReverseFirstK(q, K);
+
+        Console.WriteLine("Modified Queue: " + string.Join(", ", reversedQueue));
+        Console.ReadLine(); 
+    }
+
+    static Queue<int> ReverseFirstK(Queue<int> queue, int k)
+    {
+        if (k <= 0 || k > queue.Count)
+            return queue;
+
+        Stack<int> stack = new Stack<int>();
+
+        for (int i = 0; i < k; i++)
+        {
+            stack.Push(queue.Dequeue());
+        }
+
+        while (stack.Count > 0)
+        {
+            queue.Enqueue(stack.Pop());
+        }
+
+        int remaining = queue.Count - k;
+        for (int i = 0; i < remaining; i++)
+        {
+            queue.Enqueue(queue.Dequeue());
+        }
+
+        return queue;
+        #endregion
 
 
 
