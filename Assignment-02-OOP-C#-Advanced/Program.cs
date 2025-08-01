@@ -209,53 +209,93 @@ public class program
         #endregion
 
         #region Question 8
-        Stack<int> myStack = PushIntegersToStack();
+        //    Stack<int> myStack = PushIntegersToStack();
 
-        Console.Write("Enter the target number to search: ");
-        int target = int.Parse(Console.ReadLine());
+        //    Console.Write("Enter the target number to search: ");
+        //    int target = int.Parse(Console.ReadLine());
 
-        SearchInStack(myStack, target);
+        //    SearchInStack(myStack, target);
 
-        Console.ReadLine(); 
+        //    Console.ReadLine(); 
+        //}
+
+        //static Stack<int> PushIntegersToStack()
+        //{
+        //    Stack<int> stack = new Stack<int>();
+
+        //    stack.Push(10);
+        //    stack.Push(20);
+        //    stack.Push(30);
+        //    stack.Push(40);
+        //    stack.Push(50);
+
+        //    return stack;
+        //}
+        //static void SearchInStack(Stack<int> stack, int target)
+        //{
+        //    int count = 0;
+        //    bool found = false;
+
+        //    Stack<int> temp = new Stack<int>(stack);
+
+        //    while (temp.Count > 0)
+        //    {
+        //        int value = temp.Pop();
+        //        count++;
+
+        //        if (value == target)
+        //        {
+        //            Console.WriteLine($"Target was found successfully and the count = {count}");
+        //            found = true;
+        //            break;
+        //        }
+        //    }
+
+        //    if (!found)
+        //    {
+        //        Console.WriteLine("Target was not found");
+        //    }
+        #endregion
+
+        #region Question 9
+        int[] arr1 = { 1, 2, 3, 4, 4 };
+        int[] arr2 = { 10, 4, 4 };
+
+        List<int> intersection = FindIntersection(arr1, arr2);
+
+        Console.WriteLine("Intersection:");
+        Console.WriteLine("[" + string.Join(", ", intersection) + "]");
+        Console.ReadLine();
     }
 
-    static Stack<int> PushIntegersToStack()
+    static List<int> FindIntersection(int[] arr1, int[] arr2)
     {
-        Stack<int> stack = new Stack<int>();
 
-        stack.Push(10);
-        stack.Push(20);
-        stack.Push(30);
-        stack.Push(40);
-        stack.Push(50);
+        Dictionary<int, int> freq = new Dictionary<int, int>();
+        List<int> result = new List<int>();
 
-        return stack;
-    }
-    static void SearchInStack(Stack<int> stack, int target)
-    {
-        int count = 0;
-        bool found = false;
 
-        Stack<int> temp = new Stack<int>(stack);
-
-        while (temp.Count > 0)
+        foreach (int num in arr1)
         {
-            int value = temp.Pop();
-            count++;
+            if (freq.ContainsKey(num))
+                freq[num]++;
+            else
+                freq[num] = 1;
+        }
 
-            if (value == target)
+
+        foreach (int num in arr2)
+        {
+            if (freq.ContainsKey(num) && freq[num] > 0)
             {
-                Console.WriteLine($"Target was found successfully and the count = {count}");
-                found = true;
-                break;
+                result.Add(num);
+                freq[num]--;
             }
         }
 
-        if (!found)
-        {
-            Console.WriteLine("Target was not found");
-        }
+        return result;
         #endregion
+
 
 
 
