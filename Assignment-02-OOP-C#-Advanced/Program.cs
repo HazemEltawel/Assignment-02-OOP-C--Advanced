@@ -193,19 +193,68 @@ public class program
         #endregion
 
         #region Question 7
-        Queue queue = new Queue();
+        //Queue queue = new Queue();
 
-        queue.Enqueue(1);         
-        queue.Enqueue("Apple");   
-        queue.Enqueue(5.28);      
+        //queue.Enqueue(1);         
+        //queue.Enqueue("Apple");   
+        //queue.Enqueue(5.28);      
 
-        Console.WriteLine("Elements in the queue:");
-        foreach (var item in queue)
+        //Console.WriteLine("Elements in the queue:");
+        //foreach (var item in queue)
+        //{
+        //    Console.WriteLine(item + " (Type: " + item.GetType().Name + ")");
+        //}
+
+        //Console.ReadLine();
+        #endregion
+
+        #region Question 8
+        Stack<int> myStack = PushIntegersToStack();
+
+        Console.Write("Enter the target number to search: ");
+        int target = int.Parse(Console.ReadLine());
+
+        SearchInStack(myStack, target);
+
+        Console.ReadLine(); 
+    }
+
+    static Stack<int> PushIntegersToStack()
+    {
+        Stack<int> stack = new Stack<int>();
+
+        stack.Push(10);
+        stack.Push(20);
+        stack.Push(30);
+        stack.Push(40);
+        stack.Push(50);
+
+        return stack;
+    }
+    static void SearchInStack(Stack<int> stack, int target)
+    {
+        int count = 0;
+        bool found = false;
+
+        Stack<int> temp = new Stack<int>(stack);
+
+        while (temp.Count > 0)
         {
-            Console.WriteLine(item + " (Type: " + item.GetType().Name + ")");
+            int value = temp.Pop();
+            count++;
+
+            if (value == target)
+            {
+                Console.WriteLine($"Target was found successfully and the count = {count}");
+                found = true;
+                break;
+            }
         }
 
-        Console.ReadLine();
+        if (!found)
+        {
+            Console.WriteLine("Target was not found");
+        }
         #endregion
 
 
