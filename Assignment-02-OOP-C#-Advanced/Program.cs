@@ -91,44 +91,75 @@ public class program
 
         #region Question 4
 
-        string input = "[(){}]";
+        //    string input = "[(){}]";
 
-        if (IsBalanced(input))
-            Console.WriteLine("Balanced");
-        else
-            Console.WriteLine("Not Balanced");
+        //    if (IsBalanced(input))
+        //        Console.WriteLine("Balanced");
+        //    else
+        //        Console.WriteLine("Not Balanced");
+
+        //    Console.ReadLine(); 
+        //}
+
+
+        //static bool IsBalanced(string input)
+        //{
+        //    Stack<char> stack = new Stack<char>();
+
+        //    foreach (char c in input)
+        //    {
+        //        if (c == '(' || c == '{' || c == '[')
+        //        {
+        //            stack.Push(c); 
+        //        }
+        //        else if (c == ')' || c == '}' || c == ']')
+        //        {
+        //            if (stack.Count == 0)
+        //                return false; 
+
+        //            char open = stack.Pop();
+
+        //            if ((c == ')' && open != '(') ||
+        //                (c == '}' && open != '{') ||
+        //                (c == ']' && open != '['))
+        //            {
+        //                return false;
+        //            }
+        //        }
+        //    }
+
+        //    return stack.Count == 0; 
+
+
+        #endregion
+
+        #region Question 5
+        int[] arr = { 1, 3, 5, 3, 7, 1, 9, 5 };
+
+      
+        int[] uniqueArr = RemoveDuplicates(arr);
+        
+        Console.WriteLine("Array after removing duplicates:");
+        foreach (int num in uniqueArr)
+        {
+            Console.Write(num + " ");
+        }
 
         Console.ReadLine(); 
     }
 
-    
-    static bool IsBalanced(string input)
+    static int[] RemoveDuplicates(int[] input)
     {
-        Stack<char> stack = new Stack<char>();
-
-        foreach (char c in input)
+        
+        HashSet<int> set = new HashSet<int>();
+        foreach (int num in input)
         {
-            if (c == '(' || c == '{' || c == '[')
-            {
-                stack.Push(c); 
-            }
-            else if (c == ')' || c == '}' || c == ']')
-            {
-                if (stack.Count == 0)
-                    return false; 
-
-                char open = stack.Pop();
-              
-                if ((c == ')' && open != '(') ||
-                    (c == '}' && open != '{') ||
-                    (c == ']' && open != '['))
-                {
-                    return false;
-                }
-            }
+            set.Add(num);
         }
 
-        return stack.Count == 0; 
+        int[] result = new int[set.Count];
+        set.CopyTo(result);
+        return result;
     
 
     #endregion
