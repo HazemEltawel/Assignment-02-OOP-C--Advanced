@@ -1,5 +1,6 @@
 ﻿
 using System;
+using System.Collections;
 using System.Collections.Generic;
 public class program
 {
@@ -134,13 +135,43 @@ public class program
         #endregion
 
         #region Question 5
-        int[] arr = { 1, 3, 5, 3, 7, 1, 9, 5 };
+        //    int[] arr = { 1, 3, 5, 3, 7, 1, 9, 5 };
 
-      
-        int[] uniqueArr = RemoveDuplicates(arr);
-        
-        Console.WriteLine("Array after removing duplicates:");
-        foreach (int num in uniqueArr)
+
+        //    int[] uniqueArr = RemoveDuplicates(arr);
+
+        //    Console.WriteLine("Array after removing duplicates:");
+        //    foreach (int num in uniqueArr)
+        //    {
+        //        Console.Write(num + " ");
+        //    }
+
+        //    Console.ReadLine(); 
+        //}
+
+        //static int[] RemoveDuplicates(int[] input)
+        //{
+
+        //    HashSet<int> set = new HashSet<int>();
+        //    foreach (int num in input)
+        //    {
+        //        set.Add(num);
+        //    }
+
+        //    int[] result = new int[set.Count];
+        //    set.CopyTo(result);
+        //    return result;
+
+
+        #endregion
+
+        #region Question 6
+        ArrayList numbers = new ArrayList() { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+
+        RemoveOddNumbers(numbers);
+
+        Console.WriteLine("ArrayList after removing odd numbers:");
+        foreach (var num in numbers)
         {
             Console.Write(num + " ");
         }
@@ -148,21 +179,18 @@ public class program
         Console.ReadLine(); 
     }
 
-    static int[] RemoveDuplicates(int[] input)
+    static void RemoveOddNumbers(ArrayList list)
     {
-        
-        HashSet<int> set = new HashSet<int>();
-        foreach (int num in input)
+       
+        for (int i = list.Count - 1; i >= 0; i--)
         {
-            set.Add(num);
+            int number = (int)list[i]; 
+            if (number % 2 != 0)
+            {
+                list.RemoveAt(i); 
+            }
         }
-
-        int[] result = new int[set.Count];
-        set.CopyTo(result);
-        return result;
-    
-
-    #endregion
+        #endregion
 
 
 
@@ -171,5 +199,5 @@ public class program
 
 
 
-}
+    }
 }
