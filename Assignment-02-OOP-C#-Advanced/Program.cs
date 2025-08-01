@@ -166,30 +166,46 @@ public class program
         #endregion
 
         #region Question 6
-        ArrayList numbers = new ArrayList() { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+        //    ArrayList numbers = new ArrayList() { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 
-        RemoveOddNumbers(numbers);
+        //    RemoveOddNumbers(numbers);
 
-        Console.WriteLine("ArrayList after removing odd numbers:");
-        foreach (var num in numbers)
+        //    Console.WriteLine("ArrayList after removing odd numbers:");
+        //    foreach (var num in numbers)
+        //    {
+        //        Console.Write(num + " ");
+        //    }
+
+        //    Console.ReadLine(); 
+        //}
+
+        //static void RemoveOddNumbers(ArrayList list)
+        //{
+
+        //    for (int i = list.Count - 1; i >= 0; i--)
+        //    {
+        //        int number = (int)list[i]; 
+        //        if (number % 2 != 0)
+        //        {
+        //            list.RemoveAt(i); 
+        //        }
+        //    }
+        #endregion
+
+        #region Question 7
+        Queue queue = new Queue();
+
+        queue.Enqueue(1);         
+        queue.Enqueue("Apple");   
+        queue.Enqueue(5.28);      
+
+        Console.WriteLine("Elements in the queue:");
+        foreach (var item in queue)
         {
-            Console.Write(num + " ");
+            Console.WriteLine(item + " (Type: " + item.GetType().Name + ")");
         }
 
-        Console.ReadLine(); 
-    }
-
-    static void RemoveOddNumbers(ArrayList list)
-    {
-       
-        for (int i = list.Count - 1; i >= 0; i--)
-        {
-            int number = (int)list[i]; 
-            if (number % 2 != 0)
-            {
-                list.RemoveAt(i); 
-            }
-        }
+        Console.ReadLine();
         #endregion
 
 
