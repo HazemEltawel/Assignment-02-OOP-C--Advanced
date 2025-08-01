@@ -1,8 +1,9 @@
-﻿using System.Threading.Channels;
-
-class program
+﻿
+using System;
+using System.Collections.Generic;
+public class program
 {
-    static void Main(string[] args)
+   public static void Main()
     {
         #region Question 1
         //int n = 3;
@@ -26,34 +27,75 @@ class program
         #endregion
 
         #region Question 2
-        int x = 2;
-        int[] arr = { 1, 3, 2, 3, 1 };
-        bool isSorted = true;
-        for (int i = 0; i < x - 1; i++)
-        {
-            if (arr[i] > arr[i + 1])
-            {
-                isSorted = false;
-                break;
-            }
-        }
-        if (isSorted)
-        {
-            Console.WriteLine("YES");
-        }
-        else
-        {
-            Console.WriteLine("NO");
-        }
+        //int x = 2;
+        //int[] arr = { 1, 3, 2, 3, 1 };
+        //bool isSorted = true;
+        //for (int i = 0; i < x - 1; i++)
+        //{
+        //    if (arr[i] > arr[i + 1])
+        //    {
+        //        isSorted = false;
+        //        break;
+        //    }
+        //}
+        //if (isSorted)
+        //{
+        //    Console.WriteLine("YES");
+        //}
+        //else
+        //{
+        //    Console.WriteLine("NO");
+        //}
         #endregion
 
+        #region Question 3
 
+        Queue<int> myQueue = new Queue<int>();
+        myQueue.Enqueue(10);
+        myQueue.Enqueue(20);
+        myQueue.Enqueue(30);
+        myQueue.Enqueue(40);
 
+        Console.WriteLine("After: ");
+        PrintQueue(myQueue);
+        ReverseQueue(myQueue);
 
-
-
-
-
-
+        Console.WriteLine("Before: ");
+        PrintQueue(myQueue);
     }
+
+   
+    public static void ReverseQueue(Queue<int> queue)
+    {
+        Stack<int> stack = new Stack<int>();
+
+        while (queue.Count > 0)
+        {
+            stack.Push(queue.Dequeue());
+        }
+
+        while (stack.Count > 0)
+        {
+            queue.Enqueue(stack.Pop());
+        }
+    }
+
+    public static void PrintQueue(Queue<int> queue)
+    {
+        foreach (int item in queue)
+        {
+            Console.Write(item + " ");
+        }
+        Console.WriteLine();
+    }
+    #endregion
+
+
+
+
+
+
+
+
+
 }
